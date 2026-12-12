@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 620 176" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="y" x1="0" x2="0" y1="0" y2="115" gradientUnits="userSpaceOnUse"><stop stop-color="#ffff8b"/><stop offset=".39" stop-color="#ffe949"/><stop offset=".55" stop-color="#ffce15"/><stop offset=".84" stop-color="#ffb207"/><stop offset="1" stop-color="#ff8212"/></linearGradient>
+<linearGradient id="w" x1="0" x2="0" y1="0" y2="111" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".57" stop-color="#fffef6"/><stop offset="1" stop-color="#ffe38c"/></linearGradient>
+<linearGradient id="r" x1="0" x2="0" y1="0" y2="109" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb650"/><stop offset=".55" stop-color="#ff6251"/><stop offset="1" stop-color="#ff365f"/></linearGradient>
+<g id="frog" transform="translate(51 42) rotate(-8 50 55)">
+<path d="M1 25Q19 23 42 24L42 58L1 59ZM21 6L21 94M1 99L41 90M39 79L44 99M63 23L101 22M82 6L82 47M56 48L107 47M63 73L102 71M82 62L82 99M57 100L109 99"/>
+</g>
+<g id="mark" transform="translate(187 27) rotate(2 12 55)"><path d="M9 10L12 63L17 10ZM11 97h2" /></g>
+<g id="sweet" transform="translate(235 22) rotate(-4 56 50)">
+<path d="M5 15L41 7M23 15L23 63M1 42L46 40M7 65H41V99H7ZM57 25L111 24M65 8L66 97H102L102 7M67 60H100"/>
+</g>
+<g id="cake" transform="translate(365 24) rotate(4 55 55)">
+<path d="M25 6H88V44H25ZM6 64L45 63L46 101L6 102ZM66 63L104 61L106 100L67 101Z"/>
+</g>
+<g id="rain" transform="translate(490 40) rotate(10 50 55)">
+<path d="M1 3H97M49 6L49 100M5 101V30H94L94 101H85M25 52L26 55M25 82L26 85M72 52L73 55M72 82L73 84"/>
+</g>
+<g id="all"><use xlink:href="#frog"/><use xlink:href="#mark"/><use xlink:href="#sweet"/><use xlink:href="#cake"/><use xlink:href="#rain"/></g>
+<g id="accent"><path d="M9 58L23 69M27 28L37 48"/></g>
+</defs>
+<g stroke="#fff" stroke-width="39"><use xlink:href="#all" y="7"/><use xlink:href="#all"/><use xlink:href="#accent" stroke-width="15"/></g>
+<g stroke="#45232a" stroke-width="30"><use xlink:href="#all" y="7"/><use xlink:href="#all"/></g>
+<use xlink:href="#all" y="4" stroke-width="19" stroke="#c76c2c"/>
+<use xlink:href="#all" stroke-width="15.5" stroke="#fffbd8"/>
+<use xlink:href="#frog" y="1" stroke="url(#y)" stroke-width="14.5"/>
+<use xlink:href="#mark" y="1" stroke="url(#r)" stroke-width="19"/>
+<g stroke="url(#w)" stroke-width="15" transform="translate(0 1)"><use xlink:href="#sweet"/><use xlink:href="#cake"/><use xlink:href="#rain"/></g>
+<path stroke="#fffaea" stroke-width="4" d="M49 68l9-2M119 58l9-2M196 38l0 12M111 84l9-2"/>
+<use xlink:href="#accent" stroke="#5b3324" stroke-width="11"/><use xlink:href="#accent" stroke="#ffdc25" stroke-width="5"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" stroke="#4c2925" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+<defs><linearGradient id="ice" x2="0" y2="1"><stop stop-color="#ffbace"/><stop offset="1" stop-color="#ff568f"/></linearGradient></defs>
+<path fill="#ffb443" fill-rule="evenodd" d="M7 57C7-5 103-9 105 55C109 118 10 125 7 57M41 56C42 76 70 73 71 55C71 33 41 36 41 56"/>
+<path fill="#db7832" stroke="none" d="M15 74Q65 112 102 58Q99 94 63 100Q33 104 15 74"/>
+<path fill="url(#ice)" stroke-width="3.3" fill-rule="evenodd" d="M6 49C13-4 99-11 106 51C106 61 99 63 94 60C81 56 94 78 80 79C69 80 69 70 63 78C56 92 46 95 38 80C34 70 26 87 19 73C17 58 4 69 6 49M41 50C41 71 73 68 71 50C69 29 42 32 41 50"/>
+<path d="M19 40q5-14 25-20m9-1h3" fill="none" stroke="#fff4f6" stroke-width="6"/>
+<path stroke="#ffef4e" d="M24 55l4 6m54-26 7 2M50 75l6-3M59 26l5 3"/>
+<path stroke="#4af6e4" d="M34 38l-4 5m52 13 3-7M68 22l5 1"/>
+<path stroke="#fff" d="M35 65l6 2m36-3 1 1m14-17 2 2"/>
+</svg>

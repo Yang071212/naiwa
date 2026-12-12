@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#129eea">
+<meta name="description" content="滑动奶蛙，接住甜甜圈、布丁和蛋糕，躲开辣椒。连吃五个甜品，开启爆笑双倍时间！">
+<title>蛙！甜品雨</title>
+<link rel="icon" type="image/gif" href="naiwa.gif">
+<link rel="stylesheet" href="skin.css?v=2">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="cup" viewBox="0 0 48 48">
+<g stroke="#673611" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1" fill="#ffc61e">
+<path d="M13 11H4Q3 26 18 26M35 11H44Q45 26 30 26" fill="none" stroke-width="4.1"/>
+<path d="M21 28H27L28 37L35 39L36 44H12L13 39L20 37Z"/>
+<path d="M10 6H38Q38 31 24 31Q10 31 10 6Z" />
+<path d="M15 10l1 8" stroke="#fff7ac" fill="none"/>
+<path d="M24 11L27 15L31 16L28 20V24L24 22L20 24V20L17 16L22 15Z" fill="#fffbe5" stroke="none"/>
+</g></symbol>
+<symbol id="loud" viewBox="0 0 40 40">
+<path d="M4 15H10L20 6V34L10 25H4Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="currentColor" stroke-width="3.7" stroke-linecap="round" fill="none"><path d="M26 14Q31 20 26 26M31 8Q42 20 31 32"/></g></symbol>
+<symbol id="quiet" viewBox="0 0 40 40"><path d="M4 15H10L20 6V34L10 25H4Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M26 15L36 25M36 15L26 25" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="shirt" viewBox="0 0 40 40">
+<path d="M13 5Q20 14 27 5L38 11L33 21L29 19V35H11V19L7 21L2 11Z" fill="#7fe35d" stroke="currentColor" stroke-linejoin="round" stroke-width="3.2"/>
+<path d="M20 15L22 19L27 20L23 23L24 28L20 25L16 28L17 23L13 20L18 19Z" fill="#fffedb"/></symbol>
+<symbol id="help" viewBox="0 0 40 40"><path d="M10 13C10 1 31 1 30 13C29 20 20 17 20 24" stroke="currentColor" stroke-width="6.3" fill="none" stroke-linecap="round"/><circle cx="20" cy="33" r="3.9" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 40 40"><path d="M12 9V31M28 9V31" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></symbol>
+<symbol id="x" viewBox="0 0 40 40"><path d="M10 10L30 30M30 10L10 30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="heart" viewBox="0 0 48 48"><path d="M24 42C-16 19 12-6 24 11C36-6 64 19 24 42Z" fill="#ff5159" stroke="#512632" stroke-width="3.7" stroke-linejoin="round"/><path d="M10 19q1-6 5-6" fill="none" stroke="#ffdcde" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="triangle" viewBox="0 0 40 42"><path d="M6 7Q6 0 13 4L35 17Q41 21 35 25L13 38Q6 42 6 35Z" fill="white" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></symbol>
+<symbol id="timer" viewBox="0 0 40 40"><g stroke="currentColor" stroke-linecap="round" stroke-width="3.6"><path d="M16 3H24M20 4V9M33 8l-3 4"/><circle cx="20" cy="23" r="14.5" fill="#ffd651"/><path d="M20 14V23L26 26" fill="none"/></g></symbol>
+</defs>
+</svg>
+<main id="game" data-scene="home" aria-label="蛙！甜品雨">
+<div id="pond"></div>
+<div id="glints" aria-hidden="true"></div>
+<div id="touchZone"></div>
+<div id="intro">
+ <h1><img src="title.svg" alt="蛙！甜品雨" draggable="false"></h1>
+ <div class="orbit" aria-hidden="true">
+  <svg viewBox="0 0 1000 500" class="routes" preserveAspectRatio="none"><path d="M365 256C81 200 170 40 48 111Q-41 180 103 276M669 210C848 125 890 44 946 109Q990 157 907 246M731 329Q856 343 991 274" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 16"/></svg>
+  <div class="sweet d1"><img src="donut.svg" alt=""></div>
+  <div class="sweet d2"><img src="cake.svg" alt=""></div>
+  <div class="sweet d3"><img src="flan.svg" alt=""></div>
+  <div class="sweet d4"><img src="pepper.svg" alt=""></div>
+  <div class="sweet s1"><img src="star.svg" alt=""></div>
+  <div class="sweet s2"><img src="star.svg" alt=""></div>
+  <div class="sweet s3"><img src="star.svg" alt=""></div>
+  <div class="sweet s4"><img src="star.svg" alt=""></div>
+ </div>
+ <div class="go-area">
+  <button id="start" class="gold"><svg><use href="#triangle"/></svg>开始游戏</button>
+  <p class="tag"><span class="coarse">左右滑动</span><span class="fine">左右移动</span><i></i>接甜品<i></i>躲辣椒</p>
+ </div>
+</div>
+<div id="rain" aria-hidden="true"></div>
+<div id="actor">
+ <img class="pad" src="lotus.svg" alt="">
+ <div id="puppet">
+  <div id="belly">
+   <img id="naiwa" src="naiwa.gif" alt="捧腹大笑的奶蛙" draggable="false" fetchpriority="high">
+   <div id="frog"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 360" fill="none" stroke="#39262a" stroke-linecap="round" stroke-linejoin="round" stroke-width="7.5">
+<defs>
+ <linearGradient id="mint" x1=".3" x2=".53" y2="1"><stop stop-color="#c8fc5a"/><stop offset=".47" stop-color="#86ed49"/><stop offset=".82" stop-color="#51d854"/><stop offset="1" stop-color="#2bbe6a"/></linearGradient>
+ <linearGradient id="cream" x1=".1" x2=".5" y2="1"><stop stop-color="white"/><stop offset=".7" stop-color="#fffee4"/><stop offset="1" stop-color="#ffd884"/></linearGradient>
+ <linearGradient id="cherry" x2=".45" y2="1"><stop stop-color="#ff9961"/><stop offset=".52" stop-color="#ff4146"/><stop offset="1" stop-color="#e12d54"/></linearGradient>
+ <linearGradient id="leg" x1=".1" x2=".7" y2="1"><stop stop-color="#a8f74a"/><stop offset=".7" stop-color="#50da5b"/><stop offset="1" stop-color="#13b679"/></linearGradient>
+ <linearGradient id="lip" x2="0" y2="1"><stop stop-color="#511832"/><stop offset="1" stop-color="#982238"/></linearGradient>
+ <g id="paw"><path d="M126 251Q85 258 55 215C39 219 25 210 31 199C11 197 7 178 26 174C13 160 29 146 46 160C46 145 68 146 73 173Q106 197 136 186Z" fill="url(#mint)"/>
+ <path stroke="#edff9c" stroke-width="6" d="M30 164q3-2 9 3m18-9 5 4"/>
+ <path fill="#27b371" stroke="none" d="M70 184Q79 199 90 205L104 231Q77 214 70 184"/></g>
+ <g id="foot"><path d="M150 300Q139 260 103 267C75 265 64 297 87 314C73 329 95 342 114 334C126 345 143 340 144 329Q160 321 150 300Z" fill="url(#leg)"/>
+ <path d="M88 314q6-4 13-4m13 24 2-7" stroke-width="5.5"/>
+ <path d="M91 283q4-6 13-6" stroke="#deff87" stroke-width="6"/></g>
+ <g id="faceSide">
+ <path d="M66 159C68 139 81 130 87 123C80 70 146 44 173 93Q200 86 227 93C254 44 320 70 313 123C329 137 341 155 335 184C327 225 269 253 200 253C128 253 66 223 65 173Z" fill="url(#mint)"/></g>
+ <g id="blush">
+ <ellipse cx="103" cy="179" rx="23" ry="13.5" stroke="none" fill="#ff9784"/>
+ <path d="M92 174l-4 7m15-7-5 9m15-9-4 7" stroke="#ff616b" stroke-width="3.8"/>
+ <path d="M77 149l3-3" stroke="#3bb74d" stroke-width="7"/><circle cx="86" cy="156" r="3" fill="#3bb74d" stroke="none"/></g>
+ <g id="eye"><path d="M97 129Q107 107 136 129" stroke-width="11.5"/><path d="M94 116l7 5" stroke-width="6.5"/></g>
+ <g id="sparkleEye"><ellipse cx="120" cy="119" rx="17" ry="22" fill="#38242d" stroke="none"/><circle cx="114" cy="110" r="7" fill="white" stroke="none"/><circle cx="126" cy="127" r="3" fill="white" stroke="none"/></g>
+ <g id="tear"><path d="M90 134C70 113 39 117 48 136Q55 145 90 134Z" fill="#6bedff" stroke-width="4.5"/><circle cx="58" cy="130" r="4" stroke="none" fill="white"/></g>
+</defs>
+<g id="bottom">
+ <use xlink:href="#foot"/><use xlink:href="#foot" transform="translate(400) scale(-1 1)"/>
+ <g class="paws"><use xlink:href="#paw"/><use xlink:href="#paw" transform="translate(400) scale(-1 1)"/></g>
+ <path d="M122 206C88 252 89 321 161 330Q200 336 239 330C311 321 312 252 278 206" fill="url(#leg)"/>
+ <path fill="url(#cream)" stroke="none" d="M198 216C110 216 100 328 200 328C300 328 290 216 198 216Z"/>
+ <path d="M123 230Q198 278 276 230Q272 254 249 265Q202 283 155 266Q132 259 123 230Z" fill="#189c65" opacity=".36" stroke="none"/>
+ <path d="M190 300q10 6 20 0" stroke-width="4.7" stroke="#eeb260"/>
+</g>
+<g class="head">
+ <use xlink:href="#faceSide"/>
+ <path d="M76 188Q108 234 198 235Q292 235 328 184C309 270 100 273 76 188Z" fill="#1aab60" opacity=".68" stroke="none"/>
+ <path d="M98 105Q105 80 131 82M267 83Q292 79 302 105" stroke="#f3ffb3" stroke-width="8"/>
+ <circle cx="101" cy="113" r="3" fill="#e4ff9e" stroke="none"/>
+ <use xlink:href="#blush"/><use xlink:href="#blush" transform="translate(400) scale(-1 1)"/>
+ <path d="M190 128l1 3m18-3-1 3" stroke-width="5"/>
+ <g class="hahaha">
+ <use xlink:href="#eye"/><use xlink:href="#eye" transform="translate(400) scale(-1 1)"/>
+ <g class="tears"><use xlink:href="#tear"/><use xlink:href="#tear" transform="translate(400) scale(-1 1)"/></g>
+ </g>
+ <g class="watch" style="display:none"><use xlink:href="#sparkleEye"/><use xlink:href="#sparkleEye" transform="translate(400) scale(-1 1)"/></g>
+ <g class="spicy" style="display:none"><path d="M105 108l28 15-29 13M295 108l-28 15 29 13" stroke-width="10"/></g>
+ <g class="mouth">
+ <path d="M131 156C125 137 160 150 200 150C240 150 275 137 269 156Q257 224 200 225Q143 224 131 156" fill="url(#lip)"/>
+ <path d="M148 193C155 174 183 172 197 182C215 174 238 181 247 200Q198 249 151 197Z" fill="#ff7176" stroke="none"/>
+ <path d="M162 192q8-7 18-5" stroke="#ffa098" stroke-width="6"/>
+ <path d="M163 149Q162 172 181 164Q185 161 185 151" stroke-width="4" fill="white"/>
+ <path d="M131 156C125 137 160 150 200 150C240 150 275 137 269 156Q257 224 200 225Q143 224 131 156"/>
+ </g>
+ <g class="hat" transform="translate(200 99) rotate(-6)">
+ <ellipse rx="47" ry="10" cy="-2" stroke="none" fill="#4aa33f" opacity=".5"/>
+ <path d="M-39 -24Q-44 -45 -14 -54Q-2 -58 -8 -67Q17 -66 20 -49Q42 -46 38 -28C66 -9 36 10 1 -2C-48 11 -67 -8 -39 -24Z" fill="url(#cream)" stroke-width="6.3"/>
+ <path d="M-39 -24Q-27 -16 -4 -22M20 -49Q20 -42 6 -38" stroke="#e4ad6b" stroke-width="4"/>
+ <path d="M13 -59Q17 -82 44 -85" stroke-width="5"/>
+ <path d="M33 -78Q48 -92 65 -77Q47 -62 33 -78Z" fill="#9bd834" stroke-width="4.3"/>
+ <path d="M-11 -57C-10 -89 36 -86 37 -60C39 -28 -13 -26 -11 -57Z" stroke-width="5.7" fill="url(#cherry)"/>
+ <path d="M-1 -60q2-8 10-9" stroke="#fff6cb" stroke-width="6"/>
+ </g>
+</g>
+</svg>
+</div>
+   <div class="userFace"><img id="skin" alt="自选主角"></div>
+  </div>
+ </div>
+ <div class="haha haL">哈</div><div class="haha haR">哈</div>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<header>
+<div id="best" class="chip"><svg><use href="#cup"/></svg>最高分 <strong id="record">0</strong></div>
+<div id="scoreChip" class="chip"><img src="star.svg" alt="分数"><strong id="score">0</strong></div>
+<div id="hearts"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div>
+<div class="spacer"></div>
+<div id="clock" class="chip"><svg><use href="#timer"/></svg><strong id="seconds">45</strong></div>
+<button id="closet" class="round" aria-label="换主角" title="换主角"><svg><use href="#shirt"/></svg></button>
+<button id="sound" class="round" aria-label="关闭声音" title="关闭声音"><svg><use href="#loud"/></svg></button>
+<button id="how" class="round" aria-label="玩法说明" title="玩法说明"><svg><use href="#help"/></svg></button>
+<button id="hold" class="round" aria-label="暂停" title="暂停"><svg><use href="#pause"/></svg></button>
+</header>
+<div id="streak" hidden><div id="combo"></div><div id="bar"><div></div></div></div>
+<div id="hint" hidden class="outlined"><span class="fine">移动鼠标或按左右方向键</span><span class="coarse">在屏幕上左右滑动</span></div>
+<div id="shade" hidden>
+<section id="card" role="dialog" aria-modal="true" aria-labelledby="heading">
+<button id="dismiss" class="round" aria-label="返回"><svg><use href="#x"/></svg></button>
+<img id="badge" src="naiwa.gif" alt="">
+<h2 id="heading"></h2>
+<div id="guide" hidden>
+ <p><span class="coarse">左右滑动，接住甜品，躲开辣椒。</span><span class="fine">移动鼠标或按左右方向键接甜品。</span>每局 45 秒。</p>
+ <div class="row"><img src="donut.svg" alt=""><span>甜品 <b>+10 分</b>，漏接断连击。</span></div>
+ <div class="row"><img src="star.svg" alt=""><span>连吃 5 个，<b>双倍分持续 5 秒</b>！</span></div>
+ <div class="row"><img src="pepper.svg" alt=""><span>碰到辣椒扣 1 颗心，连击和双倍分清零。爱心用完就结束！</span></div>
+</div>
+<div id="costumes" hidden>
+ <div class="choices"><button class="choice" id="base"><img src="naiwa.gif" alt="">奶蛙</button><button class="choice" id="cherry"><img src="frog.svg" alt="">樱桃笑蛙</button><button class="choice" id="custom"><span id="portrait"><img id="sample" alt=""><b>+</b></span><span id="pictureName">选择图片</span></button></div>
+ <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+ <button id="replace" class="textbtn" hidden>另外选一张</button>
+ <p id="privacy">选一张自己的表情包当主角。图片只在当前页面使用，不会上传。</p>
+</div>
+<div id="report" hidden><span id="remark"></span><strong id="points"></strong><div><span>最高分 <b id="hi"></b></span><span>最大连击 <b id="chain"></b></span></div></div>
+<div id="paused" hidden><p id="reserve"></p></div>
+<button id="confirm" class="gold"></button>
+<button id="back" class="textbtn" hidden>返回首页</button>
+</section></div>
+</main>
+<script src="round.js"></script><script src="game.js?v=2"></script>
+</body>
+</html>
